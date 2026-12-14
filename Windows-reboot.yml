@@ -1,0 +1,19 @@
+
+---
+- name: Restart Windows Server
+  hosts: 192.168.1.20
+  gather_facts: false
+
+  tasks:
+    - name: Restart Windows server
+      ansible.windows.win_reboot:
+        msg: "Server is restarting as requested by Ansible Automation Platform"
+        pre_reboot_delay: 10
+        post_reboot_delay: 60
+        reboot_timeout: 600
+        test_command: whoami
+      register: reboot_result
+
+    - name: Display restart status
+      ansible.builtin.debug:
+        msg: "Windows server restarted successfully."
