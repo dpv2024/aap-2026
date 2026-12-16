@@ -5,7 +5,7 @@
 
   tasks:
     - name: check Spooler service
-      ansible.windows.win.powershell:
+      ansible.windows.win_powershell:
         script: Get-Service -Name Spooler | Select-Object -ExpandProperty Status
         
     - name: Restart Spooler service
