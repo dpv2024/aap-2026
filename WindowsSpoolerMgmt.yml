@@ -1,0 +1,14 @@
+---
+- name: Restart Windows Service
+  hosts: 192.168.1.20
+  gather_facts: no
+
+  tasks:
+    - name: check Spooler service
+      ansible.windows.win.powershell:
+        script: Get-Service -Name Spooler | Select-Object -ExpandProperty Status
+        
+    - name: Restart Spooler service
+      ansible.windows.win_service:
+        name: Spooler
+        state: restarted
