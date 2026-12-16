@@ -1,0 +1,17 @@
+
+---
+- name: Shutdown Windows Server
+  hosts: 192.168.1.20
+  gather_facts: false
+
+  tasks:
+    - name: Shutdown Windows server
+      ansible.windows.win_powershell:
+        script: |
+          Stop-Computer -Force
+      async: 10
+      poll: 0
+
+    - name: Display shutdown request status
+      ansible.builtin.debug:
+        msg: "Windows server shutdown command submitted successfully."
